@@ -1,30 +1,30 @@
-# A template descriptor. Copy this directory to plugins/<your-name>/ and edit.
-# Every field below is validated against schema/descriptor.schema.json in CI.
+# The reference plugin, and a descriptor to copy when submitting your own:
+# copy this directory to plugins/<your-name>/ and edit the fields below.
+# Every field is validated against schema/descriptor.schema.json in CI.
 schema_version: 1
 
 name: example-hello
 version: 0.1.0
-description: A template plugin descriptor to copy when submitting your own.
+description: A hello-world source that emits greeting rows. The reference plugin.
 license: Apache-2.0
-homepage: https://github.com/your-org/brokoli-plugin-hello
+homepage: https://github.com/Tnsor-Labs/brokoli-plugin-hello
 maintainers:
-  - your-github-username
+  - hc12r
 
 source:
-  # Pin the public repository and a full 40-character commit SHA.
+  # The public source repository, pinned at a full 40-character commit SHA.
   # Quote the commit so YAML keeps it a string (an unquoted all-digit SHA
   # would be read as a number and rejected).
-  repo: https://github.com/your-org/brokoli-plugin-hello
-  commit: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4"
+  repo: https://github.com/Tnsor-Labs/brokoli-plugin-hello
+  commit: "b424fe6102646a8ccf253906f49b5c66c4cb2668"
   subdir: .
 
 # One of: native, python, node, jvm.
 runtime: python
 build:
-  # The module the runtime invokes for a python plugin.
-  entrypoint: brokoli_plugin_example_hello
+  # The file the runtime invokes, relative to the payload root.
+  entrypoint: main.py
   # platforms is required only for runtime: native (a compiled binary), e.g.:
   # platforms:
   #   - { os: linux, arch: amd64 }
-  #   - { os: linux, arch: arm64 }
   #   - { os: darwin, arch: arm64 }

@@ -1,0 +1,66 @@
+name: Build and publish a plugin
+
+# Turn one catalog descriptor into a published package: resolve the descriptor
+# into inputs, then call the reusable build workflow (brokoli-plugin-ci-tools),
+# which builds the .bkg from the pinned source, publishes it to a Release, and
+# commits the updated index.json back here.
+#
+# Dispatched manually for now (a controlled publish); automatic on-merge
+# building is a follow-up. Signing is off until the community cosign key is
+# provisioned, so v1 packages are published unsigned; integrity still rests on
+# the index digest plus the package's tree hash and spec check at install.
+
+on:
+  workflow_dispatch:
+    inputs:
+      plugin:
+        description: "Plugin directory under plugins/ (e.g. example-hello)"
+        required: true
+        type: string
+      brokoli_version:
+        description: "brokoli release that provides plugins package/spec"
+        required: false
+        default: "v0.28.0"
+        type: string
+
+jobs:
+  resolve:
+    name: Resolve descriptor
+    runs-on: ubuntu-latest
+    outputs:
+      name: ${{ steps.r.outputs.name }}
+      version: ${{ steps.r.outputs.version }}
+      description: ${{ steps.r.outputs.description }}
+      runtime: ${{ steps.r.outputs.runtime }}
+      source_repo: ${{ steps.r.outputs.source_repo }}
+      source_commit: ${{ steps.r.outputs.source_commit }}
+      source_subdir: ${{ steps.r.outputs.source_subdir }}
+      entrypoint: ${{ steps.r.outputs.entrypoint }}
+      requires_json: ${{ steps.r.outputs.requires_json }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install pyyaml
+      - id: r
+        run: python scripts/resolve_descriptor.py "plugins/${{ inputs.plugin }}/descriptor.yml"
+
+  build:
+    name: Build, publish, index
+    needs: resolve
+    permissions:
+      contents: write
+    uses: Tnsor-Labs/brokoli-plugin-ci-tools/.github/workflows/build-plugin.yml@main
+    with:
+      plugin_name: ${{ needs.resolve.outputs.name }}
+      plugin_version: ${{ needs.resolve.outputs.version }}
+      description: ${{ needs.resolve.outputs.description }}
+      runtime: ${{ needs.resolve.outputs.runtime }}
+      source_repo: ${{ needs.resolve.outputs.source_repo }}
+      source_commit: ${{ needs.resolve.outputs.source_commit }}
+      source_subdir: ${{ needs.resolve.outputs.source_subdir }}
+      entrypoint: ${{ needs.resolve.outputs.entrypoint }}
+      requires_json: ${{ needs.resolve.outputs.requires_json }}
+      brokoli_version: ${{ inputs.brokoli_version }}
+    # secrets omitted: v1 packages are unsigned until the cosign key is provisioned.

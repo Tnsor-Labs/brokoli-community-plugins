@@ -32,8 +32,22 @@ registered.
 plugins/<name>/descriptor.yml   one descriptor per plugin, added by pull request
 schema/descriptor.schema.json   the descriptor schema (JSON Schema 2020-12)
 scripts/validate.py             validates every descriptor against the schema
-plugins/example-hello/          a template descriptor to copy
+scripts/resolve_descriptor.py   maps a descriptor to the build workflow's inputs
+.github/workflows/build.yml     builds one descriptor and publishes it
+index.json                      the published catalog index the installer reads
+plugins/example-hello/          the reference plugin, and a descriptor to copy
 ```
+
+## How a build publishes
+
+`.github/workflows/build.yml` resolves a descriptor and calls the reusable build
+workflow in [`brokoli-plugin-ci-tools`](https://github.com/Tnsor-Labs/brokoli-plugin-ci-tools).
+That workflow checks out the pinned source, builds the `.bkg` with a pinned `brokoli`
+release, publishes it to a GitHub Release (`<name>-<version>`), and commits the updated
+`index.json` here. The installer reads `index.json`, verifies the download against the
+digest it records, re-checks the package tree hash, and runs the plugin's `spec` before
+registering anything. Packages are unsigned until the community signing key is
+provisioned; integrity rests on the digest, tree hash, and spec check.
 
 ## Submitting a plugin
 
@@ -43,5 +57,6 @@ request. CI validates the descriptor against the schema.
 
 ## Status
 
-Early. The descriptor format (this repository) is the first piece; the build CI and the
-`--from community` installer are tracked in the Brokoli repository.
+Live. The descriptor format, the build workflow, and the `--from community` installer
+(Brokoli v0.28.0 and later) are in place. `example-hello` is the first published plugin.
+Automatic building on merge and package signing are follow-ups.
