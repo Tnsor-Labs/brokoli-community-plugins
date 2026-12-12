@@ -85,5 +85,7 @@ jobs:
       source_subdir: ${{ matrix.entry.source_subdir }}
       entrypoint: ${{ matrix.entry.entrypoint }}
       requires_json: ${{ matrix.entry.requires_json }}
+      build_command: ${{ matrix.entry.build_command }}
+      platforms_json: ${{ matrix.entry.platforms_json }}
       brokoli_version: ${{ matrix.entry.brokoli_version }}
     # secrets omitted: v1 packages are unsigned until the cosign key is provisioned.
