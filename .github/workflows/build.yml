@@ -88,4 +88,11 @@ jobs:
       build_command: ${{ matrix.entry.build_command }}
       platforms_json: ${{ matrix.entry.platforms_json }}
       brokoli_version: ${{ matrix.entry.brokoli_version }}
-    # secrets omitted: v1 packages are unsigned until the cosign key is provisioned.
+      # Where the cosign key lives in Infisical. env/path use the reusable
+      # workflow's defaults (prod, /plugin-signing).
+      infisical_project_id: ${{ vars.INFISICAL_PROJECT_ID }}
+    secrets:
+      # Machine-identity credentials to read the signing key. Until these repo
+      # secrets are set, signing is skipped and packages publish unsigned.
+      infisical_client_id: ${{ secrets.INFISICAL_CLIENT_ID }}
+      infisical_client_secret: ${{ secrets.INFISICAL_CLIENT_SECRET }}
