@@ -40,9 +40,11 @@ plugins/example-hello/          the reference plugin, and a descriptor to copy
 
 ## How a build publishes
 
-`.github/workflows/build.yml` resolves a descriptor and calls the reusable build
-workflow in [`brokoli-plugin-ci-tools`](https://github.com/Tnsor-Labs/brokoli-plugin-ci-tools).
-That workflow checks out the pinned source, builds the `.bkg` with a pinned `brokoli`
+When a pull request merges to `main` changing a `plugins/<name>/descriptor.yml`,
+`.github/workflows/build.yml` resolves the changed descriptor(s) and calls the reusable
+build workflow in [`brokoli-plugin-ci-tools`](https://github.com/Tnsor-Labs/brokoli-plugin-ci-tools)
+for each. (It can also be dispatched manually for one plugin to re-publish.) That
+workflow checks out the pinned source, builds the `.bkg` with a pinned `brokoli`
 release, publishes it to a GitHub Release (`<name>-<version>`), and commits the updated
 `index.json` here. The installer reads `index.json`, verifies the download against the
 digest it records, re-checks the package tree hash, and runs the plugin's `spec` before
@@ -57,6 +59,6 @@ request. CI validates the descriptor against the schema.
 
 ## Status
 
-Live. The descriptor format, the build workflow, and the `--from community` installer
+Live. The descriptor format, build-on-merge, and the `--from community` installer
 (Brokoli v0.28.0 and later) are in place. `example-hello` is the first published plugin.
-Automatic building on merge and package signing are follow-ups.
+Package signing and native (compiled) multi-platform plugins are follow-ups.
