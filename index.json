@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "plugins": [
+    {
+      "name": "example-hello",
+      "version": "0.1.0",
+      "archive_url": "https://github.com/Tnsor-Labs/brokoli-community-plugins/releases/download/example-hello-0.1.0/example-hello-0.1.0.bkg",
+      "sha256": "dbbcf137508bbfd91d43ccdd58877d9d573a98292b24a87be10bccc1e858b138",
+      "description": "A hello-world source that emits greeting rows. The reference plugin."
+    }
+  ]
+}
