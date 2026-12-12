@@ -7,6 +7,13 @@
       "archive_url": "https://github.com/Tnsor-Labs/brokoli-community-plugins/releases/download/example-hello-0.1.0/example-hello-0.1.0.bkg",
       "sha256": "ac7240bce62495e73adf63efb73d649bb04ee5f1310936852d59e2f51f45d853",
       "description": "A hello-world source that emits greeting rows. The reference community plugin."
+    },
+    {
+      "name": "example-hello-native",
+      "version": "0.1.0",
+      "archive_url": "https://github.com/Tnsor-Labs/brokoli-community-plugins/releases/download/example-hello-native-0.1.0/example-hello-native-0.1.0.bkg",
+      "sha256": "c9f56e96d628a94209e72023ba7cd66985a05b80a1854e0250ccfd75fb9f36c0",
+      "description": "A native hello-world source, compiled per platform. The native reference plugin."
     }
   ]
 }
