@@ -1,0 +1,30 @@
+# A template descriptor. Copy this directory to plugins/<your-name>/ and edit.
+# Every field below is validated against schema/descriptor.schema.json in CI.
+schema_version: 1
+
+name: example-hello
+version: 0.1.0
+description: A template plugin descriptor to copy when submitting your own.
+license: Apache-2.0
+homepage: https://github.com/your-org/brokoli-plugin-hello
+maintainers:
+  - your-github-username
+
+source:
+  # Pin the public repository and a full 40-character commit SHA.
+  # Quote the commit so YAML keeps it a string (an unquoted all-digit SHA
+  # would be read as a number and rejected).
+  repo: https://github.com/your-org/brokoli-plugin-hello
+  commit: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4"
+  subdir: .
+
+# One of: native, python, node, jvm.
+runtime: python
+build:
+  # The module the runtime invokes for a python plugin.
+  entrypoint: brokoli_plugin_example_hello
+  # platforms is required only for runtime: native (a compiled binary), e.g.:
+  # platforms:
+  #   - { os: linux, arch: amd64 }
+  #   - { os: linux, arch: arm64 }
+  #   - { os: darwin, arch: arm64 }
