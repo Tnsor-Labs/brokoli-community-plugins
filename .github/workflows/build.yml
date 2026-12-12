@@ -1,16 +1,24 @@
-name: Build and publish a plugin
+name: Build and publish plugins
 
-# Turn one catalog descriptor into a published package: resolve the descriptor
-# into inputs, then call the reusable build workflow (brokoli-plugin-ci-tools),
-# which builds the .bkg from the pinned source, publishes it to a Release, and
-# commits the updated index.json back here.
+# Turn catalog descriptors into published packages. A build resolves each
+# descriptor into inputs and calls the reusable build workflow in
+# brokoli-plugin-ci-tools, which builds the .bkg from the pinned source,
+# publishes it to a Release, and commits the updated index.json back here.
 #
-# Dispatched manually for now (a controlled publish); automatic on-merge
-# building is a follow-up. Signing is off until the community cosign key is
-# provisioned, so v1 packages are published unsigned; integrity still rests on
-# the index digest plus the package's tree hash and spec check at install.
+# Triggers:
+#   - push to main that changes a plugins/<name>/descriptor.yml: build the
+#     changed plugin(s) automatically.
+#   - workflow_dispatch: build one named plugin (a manual re-publish).
+#
+# Signing is off until the community cosign key is provisioned, so packages
+# are published unsigned; integrity rests on the index digest plus the
+# package tree hash and spec check at install.
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "plugins/**/descriptor.yml"
   workflow_dispatch:
     inputs:
       plugin:
@@ -23,44 +31,59 @@ on:
         default: "v0.28.0"
         type: string
 
+# Serialize runs so index commits from different pushes don't race. The build
+# itself also compare-and-swaps the index, so this is belt and suspenders.
+concurrency:
+  group: catalog-build
+  cancel-in-progress: false
+
 jobs:
-  resolve:
-    name: Resolve descriptor
+  detect:
+    name: Resolve plugins to build
     runs-on: ubuntu-latest
     outputs:
-      name: ${{ steps.r.outputs.name }}
-      version: ${{ steps.r.outputs.version }}
-      description: ${{ steps.r.outputs.description }}
-      runtime: ${{ steps.r.outputs.runtime }}
-      source_repo: ${{ steps.r.outputs.source_repo }}
-      source_commit: ${{ steps.r.outputs.source_commit }}
-      source_subdir: ${{ steps.r.outputs.source_subdir }}
-      entrypoint: ${{ steps.r.outputs.entrypoint }}
-      requires_json: ${{ steps.r.outputs.requires_json }}
+      matrix: ${{ steps.d.outputs.matrix }}
+      count: ${{ steps.d.outputs.count }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          # History is needed to diff a push range for changed descriptors.
+          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       - run: pip install pyyaml
-      - id: r
-        run: python scripts/resolve_descriptor.py "plugins/${{ inputs.plugin }}/descriptor.yml"
+      - id: d
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          DISPATCH_PLUGIN: ${{ inputs.plugin }}
+          DISPATCH_BROKOLI: ${{ inputs.brokoli_version }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+        run: python scripts/detect_plugins.py
 
   build:
-    name: Build, publish, index
-    needs: resolve
+    name: Build ${{ matrix.entry.name }}
+    needs: detect
+    if: ${{ needs.detect.outputs.count != '0' }}
     permissions:
       contents: write
+    strategy:
+      fail-fast: false
+      # One index commit at a time; the build also compare-and-swaps.
+      max-parallel: 1
+      matrix:
+        entry: ${{ fromJson(needs.detect.outputs.matrix) }}
     uses: Tnsor-Labs/brokoli-plugin-ci-tools/.github/workflows/build-plugin.yml@main
     with:
-      plugin_name: ${{ needs.resolve.outputs.name }}
-      plugin_version: ${{ needs.resolve.outputs.version }}
-      description: ${{ needs.resolve.outputs.description }}
-      runtime: ${{ needs.resolve.outputs.runtime }}
-      source_repo: ${{ needs.resolve.outputs.source_repo }}
-      source_commit: ${{ needs.resolve.outputs.source_commit }}
-      source_subdir: ${{ needs.resolve.outputs.source_subdir }}
-      entrypoint: ${{ needs.resolve.outputs.entrypoint }}
-      requires_json: ${{ needs.resolve.outputs.requires_json }}
-      brokoli_version: ${{ inputs.brokoli_version }}
+      plugin_name: ${{ matrix.entry.name }}
+      plugin_version: ${{ matrix.entry.version }}
+      description: ${{ matrix.entry.description }}
+      runtime: ${{ matrix.entry.runtime }}
+      source_repo: ${{ matrix.entry.source_repo }}
+      source_commit: ${{ matrix.entry.source_commit }}
+      source_subdir: ${{ matrix.entry.source_subdir }}
+      entrypoint: ${{ matrix.entry.entrypoint }}
+      requires_json: ${{ matrix.entry.requires_json }}
+      brokoli_version: ${{ matrix.entry.brokoli_version }}
     # secrets omitted: v1 packages are unsigned until the cosign key is provisioned.
