@@ -5,7 +5,7 @@ schema_version: 1
 
 name: example-hello
 version: 0.1.0
-description: A hello-world source that emits greeting rows. The reference plugin.
+description: A hello-world source that emits greeting rows. The reference community plugin.
 license: Apache-2.0
 homepage: https://github.com/Tnsor-Labs/brokoli-plugin-hello
 maintainers:
