@@ -1,0 +1,29 @@
+# A native (compiled) reference plugin: one Go binary per platform, shipped as
+# a single multi-platform .bkg. Copy this when submitting a compiled plugin.
+schema_version: 1
+
+name: example-hello-native
+version: 0.1.0
+description: A native hello-world source, compiled per platform. The native reference plugin.
+license: Apache-2.0
+homepage: https://github.com/Tnsor-Labs/brokoli-plugin-hello-native
+maintainers:
+  - hc12r
+
+source:
+  repo: https://github.com/Tnsor-Labs/brokoli-plugin-hello-native
+  commit: "d7ef6424de609f96706e239b89c5d101512d9977"
+  subdir: .
+
+runtime: native
+build:
+  # The compiled binary the build produces and the runtime invokes.
+  entrypoint: hello-native
+  # Compiles one platform's binary into $PAYLOAD_DIR; run once per platform
+  # with GOOS/GOARCH set. One platform must match the CI runner (linux/amd64)
+  # so node types can be derived from the plugin's spec.
+  command: CGO_ENABLED=0 go build -o "$PAYLOAD_DIR/hello-native" .
+  platforms:
+    - { os: linux,  arch: amd64 }
+    - { os: linux,  arch: arm64 }
+    - { os: darwin, arch: arm64 }

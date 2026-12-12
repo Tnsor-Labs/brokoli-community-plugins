@@ -47,6 +47,7 @@
       "additionalProperties": false,
       "properties": {
         "entrypoint": { "type": "string", "description": "The module, entry file, or binary name the runtime invokes." },
+        "command": { "type": "string", "minLength": 1, "description": "Shell command that compiles one platform's binary into $PAYLOAD_DIR, run once per platform with GOOS/GOARCH (and TARGET_OS/TARGET_ARCH) set. Required for runtime: native." },
         "platforms": {
           "type": "array",
           "minItems": 1,
@@ -65,5 +66,5 @@
     }
   },
   "if": { "properties": { "runtime": { "const": "native" } } },
-  "then": { "required": ["build"], "properties": { "build": { "required": ["platforms"] } } }
+  "then": { "required": ["build"], "properties": { "build": { "required": ["platforms", "command", "entrypoint"] } } }
 }

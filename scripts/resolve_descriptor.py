@@ -6,9 +6,9 @@ descriptor's fields as individual inputs rather than a path, so a build first
 resolves one descriptor here and passes the result on. `resolve()` is also
 imported by detect_plugins.py to resolve several changed descriptors at once.
 
-Interpreted runtimes only (python, node, jvm), built as a single os/arch "any"
-payload. Native plugins compile one payload per platform and are aggregated by
-a separate step; they are not handled by this resolver.
+Interpreted runtimes (python, node, jvm) build a single os/arch "any" payload.
+A native runtime compiles one payload per platform (build.platforms) with
+build.command; the build workflow packages them into one multi-platform .bkg.
 
 Usage: resolve_descriptor.py <descriptor.yml>
 Writes key=value lines to $GITHUB_OUTPUT (and a delimited block for the
@@ -29,11 +29,6 @@ def resolve(path: str) -> dict:
     data = yaml.safe_load(open(path, encoding="utf-8").read())
 
     runtime = data["runtime"]
-    if runtime == "native":
-        raise ValueError(
-            f"{path}: native plugins need per-platform build inputs; this "
-            "resolver handles interpreted runtimes only"
-        )
 
     source = data.get("source", {})
     repo = str(source.get("repo", "")).strip()
@@ -43,6 +38,12 @@ def resolve(path: str) -> dict:
 
     build = data.get("build", {}) or {}
     requires = build.get("requires") or data.get("requires") or {}
+
+    # Uniform keys for every runtime so the build matrix entries are the same
+    # shape. platforms_json and build_command are only meaningful for native.
+    platforms = build.get("platforms") or []
+    if runtime == "native" and not platforms:
+        raise ValueError(f"{path}: native plugin needs build.platforms")
 
     return {
         "name": data["name"],
@@ -54,6 +55,8 @@ def resolve(path: str) -> dict:
         "source_subdir": source.get("subdir", "."),
         "entrypoint": build["entrypoint"],
         "requires_json": json.dumps(requires, separators=(",", ":")),
+        "build_command": build.get("command", ""),
+        "platforms_json": json.dumps(platforms, separators=(",", ":")),
     }
 
 
