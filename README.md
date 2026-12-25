@@ -61,7 +61,7 @@ request. CI validates the descriptor against the schema.
 ## Status
 
 Live. The descriptor format, build-on-merge, and the `--from community` installer
-(Brokoli v0.28.0 and later) are in place. `example-hello` is the first published plugin.
+(Brokoli v0.29.0 and later) are in place. `example-hello` is the first published plugin.
 Interpreted (python, node, jvm) and native (compiled, multi-platform) plugins
 are both supported; `example-hello-native` is the native reference. Packages are
 not signed yet: the build can sign, and the key is still to be set up. See
