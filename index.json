@@ -10,9 +10,9 @@
     },
     {
       "name": "example-hello-native",
-      "version": "0.1.0",
-      "archive_url": "https://github.com/Tnsor-Labs/brokoli-community-plugins/releases/download/example-hello-native-0.1.0/example-hello-native-0.1.0.bkg",
-      "sha256": "c9f56e96d628a94209e72023ba7cd66985a05b80a1854e0250ccfd75fb9f36c0",
+      "version": "0.1.1",
+      "archive_url": "https://github.com/Tnsor-Labs/brokoli-community-plugins/releases/download/example-hello-native-0.1.1/example-hello-native-0.1.1.bkg",
+      "sha256": "f0bec016cbbe91610643fb52014ee1918603b10fcc2d438b1e54b45bacd85c42",
       "description": "A native hello-world source, compiled per platform. The native reference plugin."
     }
   ]
