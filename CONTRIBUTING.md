@@ -33,7 +33,17 @@ From your pinned source, the build packages a `.bkg` (per-platform or per-runtim
 payloads with their hashes) and records its tree hash. Authors never upload binaries and
 never hold a signing key.
 
+Your source is built twice, and both packages must be the same, byte for byte. Leave out what
+changes between builds: the time, random names, the folder it is built in. Go builds with
+`-trimpath`, and `SOURCE_DATE_EPOCH` is the time of your commit. You can run the same build on
+your machine, see
+[brokoli-plugin-ci-tools](https://github.com/Tnsor-Labs/brokoli-plugin-ci-tools#build-one-locally).
+
+A shell script is a `native` plugin too: its `build.command` is, for example,
+`cp plugin.sh "$PAYLOAD_DIR/"`, and it lists the platforms it runs on.
+
 ## Updating a plugin
 
 Open a new pull request that bumps `version` and moves `source.commit` to the new commit.
-Each published build is immutable; an update is a new build.
+The version has to be the one that your plugin's `spec` reports.
+A published version never changes, and a build of it that comes out different is refused.

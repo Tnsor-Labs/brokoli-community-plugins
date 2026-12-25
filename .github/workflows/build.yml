@@ -10,8 +10,10 @@ name: Build and publish plugins
 #     changed plugin(s) automatically.
 #   - workflow_dispatch: build one named plugin (a manual re-publish).
 #
-# Signing is off until the community cosign key is provisioned, so packages
-# are published unsigned; integrity rests on the index digest plus the
+# A published version never changes: a build that comes out different is refused.
+#
+# Packages are signed once the credentials for the community cosign key are set
+# (docs/signing.md). Until then integrity rests on the index digest plus the
 # package tree hash and spec check at install.
 
 on:
@@ -36,6 +38,9 @@ on:
 concurrency:
   group: catalog-build
   cancel-in-progress: false
+
+permissions:
+  contents: read
 
 jobs:
   detect:
@@ -74,8 +79,11 @@ jobs:
       max-parallel: 1
       matrix:
         entry: ${{ fromJson(needs.detect.outputs.matrix) }}
-    uses: Tnsor-Labs/brokoli-plugin-ci-tools/.github/workflows/build-plugin.yml@main
+    # Pinned, so that a change to the tools does not change what is built here.
+    # Both commits have to be the same: move them together.
+    uses: Tnsor-Labs/brokoli-plugin-ci-tools/.github/workflows/build-plugin.yml@320ade056221ca34acd81a1f03dffe981505be3d
     with:
+      tools_ref: 320ade056221ca34acd81a1f03dffe981505be3d
       plugin_name: ${{ matrix.entry.name }}
       plugin_version: ${{ matrix.entry.version }}
       description: ${{ matrix.entry.description }}

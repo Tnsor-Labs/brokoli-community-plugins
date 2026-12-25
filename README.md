@@ -46,7 +46,8 @@ build workflow in [`brokoli-plugin-ci-tools`](https://github.com/Tnsor-Labs/brok
 for each. (It can also be dispatched manually for one plugin to re-publish.) That
 workflow checks out the pinned source, builds the `.bkg` with a pinned `brokoli`
 release, publishes it to a GitHub Release (`<name>-<version>`), and commits the updated
-`index.json` here. The installer reads `index.json`, verifies the download against the
+`index.json` here. The plugin's code runs in a job that cannot write to this repository
+and does not see the signing key. The installer reads `index.json`, verifies the download against the
 digest it records, re-checks the package tree hash, and runs the plugin's `spec` before
 registering anything. Packages are unsigned until the community signing key is
 provisioned; integrity rests on the digest, tree hash, and spec check.
@@ -62,6 +63,6 @@ request. CI validates the descriptor against the schema.
 Live. The descriptor format, build-on-merge, and the `--from community` installer
 (Brokoli v0.28.0 and later) are in place. `example-hello` is the first published plugin.
 Interpreted (python, node, jvm) and native (compiled, multi-platform) plugins
-are both supported; `example-hello-native` is the native reference. Published
-packages are signed with the community cosign key; see
-[docs/signing.md](docs/signing.md) and [keys/](keys/).
+are both supported; `example-hello-native` is the native reference. Packages are
+not signed yet: the build can sign, and the key is still to be set up. See
+[docs/signing.md](docs/signing.md).
