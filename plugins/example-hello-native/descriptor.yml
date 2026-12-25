@@ -3,7 +3,7 @@
 schema_version: 1
 
 name: example-hello-native
-version: 0.1.0
+version: 0.1.1
 description: A native hello-world source, compiled per platform. The native reference plugin.
 license: Apache-2.0
 homepage: https://github.com/Tnsor-Labs/brokoli-plugin-hello-native
@@ -12,7 +12,7 @@ maintainers:
 
 source:
   repo: https://github.com/Tnsor-Labs/brokoli-plugin-hello-native
-  commit: "d7ef6424de609f96706e239b89c5d101512d9977"
+  commit: "564c8b78f9e975cab2625a83ecc46d3556b18bf7"
   subdir: .
 
 runtime: native

@@ -1,5 +1,8 @@
 # Package signing
 
+**Status: the key is not set up yet, so packages are published unsigned.** This page
+says how signing works once it is, and how to set it up.
+
 Each published `.bkg` is signed with the community [cosign](https://docs.sigstore.dev/)
 key, producing a detached `<name>-<version>.bkg.sig` on the GitHub Release. The
 public key is `keys/community.pub`, so anyone can verify a download:
@@ -14,7 +17,7 @@ cosign verify-blob \
 Signing proves a package was built and published by this catalog's pipeline (it
 is provenance, not a code review). The private key is never held by an author
 and never leaves Infisical; the build fetches it with a scoped, read-only
-machine identity. Verification and enforcement inside Brokoli are handled by the
+machine identity, in a job that does not run the plugin's code. Verification and enforcement inside Brokoli are handled by the
 commercial edition and are out of scope for this repository.
 
 ## How the build gets the key
@@ -65,7 +68,8 @@ unsigned; the rest of the build is unaffected.
 
 6. **Re-publish the existing plugins** so they carry signatures: dispatch the
    build for each (Actions → "Build and publish plugins" → Run workflow →
-   `plugin: example-hello`, then `example-hello-native`).
+   `plugin: example-hello`, then `example-hello-native`). The packages stay the
+   same, and the build adds the missing signatures.
 
 7. **Verify** a Release now has a `.bkg.sig` and that `cosign verify-blob`
    (above) succeeds.
