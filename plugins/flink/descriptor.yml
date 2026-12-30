@@ -1,0 +1,23 @@
+schema_version: 1
+
+name: flink
+version: 0.1.0
+description: Run SQL scripts and jars on an Apache Flink cluster, and wait for their jobs.
+license: Apache-2.0
+homepage: https://github.com/Tnsor-Labs/brokoli-plugin-flink
+maintainers:
+  - hc12r
+
+source:
+  repo: https://github.com/Tnsor-Labs/brokoli-plugin-flink
+  commit: "b280a0c0bf3fc2f70f24b9531b2d3d8483443750"
+  subdir: .
+
+runtime: native
+build:
+  entrypoint: flink
+  command: CGO_ENABLED=0 go build -ldflags "-s -w" -o "$PAYLOAD_DIR/flink" .
+  platforms:
+    - { os: linux,  arch: amd64 }
+    - { os: linux,  arch: arm64 }
+    - { os: darwin, arch: arm64 }
