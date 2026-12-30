@@ -1,0 +1,23 @@
+schema_version: 1
+
+name: spark
+version: 0.1.0
+description: Run applications and SQL on Apache Spark, through Kyuubi or Livy, and wait for them.
+license: Apache-2.0
+homepage: https://github.com/Tnsor-Labs/brokoli-plugin-spark
+maintainers:
+  - hc12r
+
+source:
+  repo: https://github.com/Tnsor-Labs/brokoli-plugin-spark
+  commit: "ed40a01c43b1e087ce7f547bd6df1c15136d14f6"
+  subdir: .
+
+runtime: native
+build:
+  entrypoint: spark
+  command: CGO_ENABLED=0 go build -ldflags "-s -w" -o "$PAYLOAD_DIR/spark" .
+  platforms:
+    - { os: linux,  arch: amd64 }
+    - { os: linux,  arch: arm64 }
+    - { os: darwin, arch: arm64 }
