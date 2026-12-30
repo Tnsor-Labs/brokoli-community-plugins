@@ -24,9 +24,9 @@
     },
     {
       "name": "spark",
-      "version": "0.1.0",
-      "archive_url": "https://github.com/Tnsor-Labs/brokoli-community-plugins/releases/download/spark-0.1.0/spark-0.1.0.bkg",
-      "sha256": "fb2cccf40293cd6681084111d8929ccaa88dd956285cb9077ae0b70439ddc043",
+      "version": "0.1.1",
+      "archive_url": "https://github.com/Tnsor-Labs/brokoli-community-plugins/releases/download/spark-0.1.1/spark-0.1.1.bkg",
+      "sha256": "d96cc1ab527d0b82f4e62fded4cc0f8bcec53c60abbc4e37977d953b1310e220",
       "description": "Run applications and SQL on Apache Spark, through Kyuubi or Livy, and wait for them."
     }
   ]
