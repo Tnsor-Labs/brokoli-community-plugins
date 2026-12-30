@@ -21,6 +21,13 @@
       "archive_url": "https://github.com/Tnsor-Labs/brokoli-community-plugins/releases/download/flink-0.1.0/flink-0.1.0.bkg",
       "sha256": "fe31e9b5c135393dcd5263e66a92bc22d2e169c50c443f1c9d1f5ec8c6c07eaf",
       "description": "Run SQL scripts and jars on an Apache Flink cluster, and wait for their jobs."
+    },
+    {
+      "name": "spark",
+      "version": "0.1.0",
+      "archive_url": "https://github.com/Tnsor-Labs/brokoli-community-plugins/releases/download/spark-0.1.0/spark-0.1.0.bkg",
+      "sha256": "fb2cccf40293cd6681084111d8929ccaa88dd956285cb9077ae0b70439ddc043",
+      "description": "Run applications and SQL on Apache Spark, through Kyuubi or Livy, and wait for them."
     }
   ]
 }
