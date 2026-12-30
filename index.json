@@ -17,9 +17,9 @@
     },
     {
       "name": "flink",
-      "version": "0.1.0",
-      "archive_url": "https://github.com/Tnsor-Labs/brokoli-community-plugins/releases/download/flink-0.1.0/flink-0.1.0.bkg",
-      "sha256": "fe31e9b5c135393dcd5263e66a92bc22d2e169c50c443f1c9d1f5ec8c6c07eaf",
+      "version": "0.1.1",
+      "archive_url": "https://github.com/Tnsor-Labs/brokoli-community-plugins/releases/download/flink-0.1.1/flink-0.1.1.bkg",
+      "sha256": "7b55bad3c804f0b5fcf20d3dfda440e86098c63ff23bb8ea72a79d351ae3e52d",
       "description": "Run SQL scripts and jars on an Apache Flink cluster, and wait for their jobs."
     },
     {
