@@ -1,7 +1,7 @@
 schema_version: 1
 
 name: flink
-version: 0.1.0
+version: 0.1.1
 description: Run SQL scripts and jars on an Apache Flink cluster, and wait for their jobs.
 license: Apache-2.0
 homepage: https://github.com/Tnsor-Labs/brokoli-plugin-flink
@@ -10,7 +10,7 @@ maintainers:
 
 source:
   repo: https://github.com/Tnsor-Labs/brokoli-plugin-flink
-  commit: "b280a0c0bf3fc2f70f24b9531b2d3d8483443750"
+  commit: "73887b909698b0cba0d27e14a4e4cd13173d957c"
   subdir: .
 
 runtime: native
