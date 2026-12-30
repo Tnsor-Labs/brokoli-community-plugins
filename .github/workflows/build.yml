@@ -30,7 +30,7 @@ on:
       brokoli_version:
         description: "brokoli release that provides plugins package/spec"
         required: false
-        default: "v0.28.0"
+        default: "v0.36.0"
         type: string
 
 # Serialize runs so index commits from different pushes don't race. The build

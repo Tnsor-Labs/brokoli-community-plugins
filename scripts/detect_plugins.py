@@ -22,7 +22,7 @@ import resolve_descriptor
 
 # The brokoli release that provides `plugins package`/`spec`. Bump when the
 # catalog standardizes on a newer release.
-DEFAULT_BROKOLI_VERSION = "v0.28.0"
+DEFAULT_BROKOLI_VERSION = "v0.36.0"
 
 
 def _git_diff_names(rng: str) -> list[str]:
